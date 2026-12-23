@@ -15,6 +15,7 @@
 注意：本文件会真实调用被测系统和大模型，跑一次约 4 分钟、几十次 LLM 调用。
 """
 
+import asyncio
 import json
 import math
 import os
@@ -167,6 +168,20 @@ def evaluation(cases):
             "question": case["question"],
             **{m.name: float(df[m.name].iloc[i]) for m in metrics},
         }
+
+    # 批量打分为了速度开了 6 并发，个别样本会因超时/限流被 evaluate() 吞成 nan。
+    # 这里对没得分的样本单条重跑一次（串行，压力小），并且把真实异常打出来——
+    # 只用 evaluate() 的话永远只能看到"没分"，看不到"为什么没分"。
+    for i, case in enumerate(cases):
+        for metric in metrics:
+            if not math.isnan(scores[case["id"]][metric.name]):
+                continue
+            try:
+                value = float(asyncio.run(metric.single_turn_ascore(samples[i])))
+                scores[case["id"]][metric.name] = value
+                print(f"[gate] 单条重试成功 {case['id']}.{metric.name} = {value:.3f}")
+            except Exception as e:
+                print(f"[gate] 单条重试失败 {case['id']}.{metric.name}: {type(e).__name__}: {e}")
 
     print("\n[gate] 逐条分数")
     for case_id, row in scores.items():
