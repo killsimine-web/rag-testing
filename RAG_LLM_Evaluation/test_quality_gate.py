@@ -16,6 +16,7 @@
 """
 
 import json
+import math
 import os
 from datetime import datetime
 from pathlib import Path
@@ -77,6 +78,12 @@ HARD_FLOOR = {
     FAITHFULNESS: 0.30,   # c13 只有 0.333，地板必须低于它，否则每次都误红
     RELEVANCY: 0.40,
 }
+
+# 允许"没打出分"的条数。nan 不等于 0 分，也不等于通过，它是评测管道本身的故障：
+# evaluate() 把异常吞成 nan 后继续跑，于是均值变成 nan，断言恒假。
+# 实测原因：GitHub 的 runner 在海外，调国内模型接口偶发跨境超时。
+# 容忍 1 条算基础设施抖动；2 条以上说明不是偶发，必须查而不是放宽阈值。
+NAN_TOLERANCE = 1
 
 
 
@@ -165,16 +172,44 @@ def evaluation(cases):
     for case_id, row in scores.items():
         print(f"  {case_id:<5}{row['category']:<14}"
               f"prec={row[PRECISION]:.3f}  relev={row[RELEVANCY]:.3f}")
+
+    # nan 是 evaluate() 吞掉异常后填的占位值，必须单独报出来，
+    # 否则混进均值里只会得到一句"均值 nan"，看不出是哪条、哪个指标出了问题
+    unscored = [
+        f"{cid}.{metric}"
+        for cid, row in scores.items()
+        for metric in (PRECISION, RECALL, FAITHFULNESS, RELEVANCY)
+        if math.isnan(row[metric])
+    ]
+    if unscored:
+        print(f"[gate] 未能打分的样本（{len(unscored)} 条）：{', '.join(unscored)}")
     return scores
 
 
 def _mean(values):
-    return sum(values) / len(values) if values else 0.0
+    # nan 不参与均值：它代表"没打出来"，混进去会让整个均值失效
+    finite = [v for v in values if not math.isnan(v)]
+    return sum(finite) / len(finite) if finite else 0.0
 
 
 def _in_scope_ids(evaluation, metric):
     scope = METRIC_SCOPE[metric]
     return [cid for cid, row in evaluation.items() if row["category"] in scope]
+
+
+@pytest.mark.parametrize("metric", MEAN_THRESHOLDS)
+def test_no_unscored_samples(evaluation, metric):
+    """第零层：先确认每条都打出了分，再谈分数高低。
+
+    nan 会被 evaluate() 静默填充，直接混进均值时只得到"均值 nan"，
+    既看不出哪条样本、也看不出是哪个指标，误导性极强。
+    """
+    ids = _in_scope_ids(evaluation, metric)
+    bad = [cid for cid in ids if math.isnan(evaluation[cid][metric])]
+    assert len(bad) <= NAN_TOLERANCE, (
+        f"{metric} 有 {len(bad)} 条没打出分（容忍 {NAN_TOLERANCE} 条）：{bad}"
+        "；这是评测管道故障，不是质量退化，先查超时/限流再谈阈值"
+    )
 
 
 @pytest.mark.parametrize("metric", MEAN_THRESHOLDS)
@@ -184,7 +219,8 @@ def test_mean_above_threshold(evaluation, metric):
     values = [evaluation[cid][metric] for cid in ids]
     mean = _mean(values)
     threshold = MEAN_THRESHOLDS[metric]
-    worst = sorted(ids, key=lambda cid: evaluation[cid][metric])[:3]
+    # nan 排到最后，避免"最差三条"里混进 nan 把真实的最低分挤掉
+    worst = sorted(ids, key=lambda cid: (math.isnan(evaluation[cid][metric]), evaluation[cid][metric]))[:3]
     detail = ", ".join(f"{cid}={evaluation[cid][metric]:.3f}" for cid in worst)
     assert mean >= threshold, (
         f"{metric} 均值 {mean:.3f} 低于阈值 {threshold:.3f}，最差三条：{detail}"

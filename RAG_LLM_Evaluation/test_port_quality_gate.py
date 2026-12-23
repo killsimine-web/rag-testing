@@ -19,6 +19,7 @@
 """
 
 import json
+import math
 import os
 from datetime import datetime
 from pathlib import Path
@@ -87,6 +88,10 @@ HARD_FLOOR = {
 # 实测依据：同一套数据下 p17（cross_doc）的 faithfulness 在 0.200~0.500 之间跳动，
 # 它需要拼接两篇文档作答，陈述多、被判定无出处的概率天然偏高
 FLOOR_TOLERANCE = 1
+
+# 允许"没打出分"的条数。nan 是 evaluate() 吞掉异常后的占位值，不等于 0 分也不等于通过。
+# 冒烟层跳过均值断言，而 nan 与地板的比较恒为 False，所以 nan 会静默通过——必须单独拦。
+NAN_TOLERANCE = 1
 
 # ---- CI 分层 ----
 # 冒烟层要挑"失败信号最强"的样本，不是随机抽
@@ -176,7 +181,21 @@ def evaluation(cases):
 
 
 def _mean(values):
-    return sum(values) / len(values) if values else 0.0
+    # nan 不参与均值：它代表"没打出来"，混进去会让整个均值失效
+    finite = [v for v in values if not math.isnan(v)]
+    return sum(finite) / len(finite) if finite else 0.0
+
+
+@pytest.mark.parametrize("metric", MEAN_THRESHOLDS)
+def test_no_unscored_samples(evaluation, metric):
+    """第零层：先确认每条都打出了分，再谈分数高低。"""
+    scope = METRIC_SCOPE[metric]
+    ids = [cid for cid, row in evaluation.items() if row["category"] in scope]
+    bad = [cid for cid in ids if math.isnan(evaluation[cid][metric])]
+    assert len(bad) <= NAN_TOLERANCE, (
+        f"{metric} 有 {len(bad)} 条没打出分（容忍 {NAN_TOLERANCE} 条）：{bad}"
+        "；这是评测管道故障，不是质量退化"
+    )
 
 
 @pytest.mark.parametrize("metric", MEAN_THRESHOLDS)
@@ -194,7 +213,8 @@ def test_mean_above_threshold(evaluation, metric, eval_scope):
     assert ids, f"评测集里没有 {metric} 适用的样本"
     mean = _mean([evaluation[cid][metric] for cid in ids])
     threshold = MEAN_THRESHOLDS[metric]
-    worst = sorted(ids, key=lambda cid: evaluation[cid][metric])[:3]
+    # nan 排到最后，避免"最差三条"里混进 nan 把真实的最低分挤掉
+    worst = sorted(ids, key=lambda cid: (math.isnan(evaluation[cid][metric]), evaluation[cid][metric]))[:3]
     detail = ", ".join(f"{cid}={evaluation[cid][metric]:.3f}" for cid in worst)
     assert mean >= threshold, (
         f"{metric} 均值 {mean:.3f} 低于阈值 {threshold:.3f}，最差三条：{detail}"
