@@ -1,5 +1,6 @@
 import os
 import re
+import json
 import math
 import base64
 import requests
@@ -823,6 +824,18 @@ def admin_system():
 
 with app.app_context():
     db.create_all()
+
+    # 知识库种子数据：database.db 不进仓库（里面还有用户密码哈希），
+    # 新环境（CI、别人 clone）拿到的是空库。若不补数据，检索永远空命中，
+    # 所有问题都会走兜底回答，评测的 precision / recall 直接变成 0。
+    seed_file = os.path.join(basedir, 'knowledge_seed.json')
+    if Knowledge.query.count() == 0 and os.path.exists(seed_file):
+        with open(seed_file, encoding='utf-8') as f:
+            for item in json.load(f):
+                db.session.add(Knowledge(**item))
+        db.session.commit()
+        print(f"[init] 知识库为空，已从 knowledge_seed.json 灌入初始数据")
+
     if not User.query.filter_by(username='admin').first():
         db.session.add(User(username='admin', password='123456', role='admin'))
         db.session.commit()
