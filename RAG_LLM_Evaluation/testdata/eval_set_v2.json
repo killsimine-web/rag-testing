@@ -1,0 +1,146 @@
+[
+  {
+    "id": "c01",
+    "category": "normal",
+    "question": "How many articles are there in the Selenium webdriver python course?",
+    "reference": "The course contains 23 articles."
+  },
+  {
+    "id": "c02",
+    "category": "normal",
+    "question": "How many downloadable resources are included in the course?",
+    "reference": "It includes 15 downloadable resources."
+  },
+  {
+    "id": "c03",
+    "category": "normal",
+    "question": "Do I need prior programming experience before starting the Python course?",
+    "reference": "The course requires no prior programming experience; you only need Python 3 installed and pip available."
+  },
+  {
+    "id": "c04",
+    "category": "normal",
+    "question": "How long is the full course, and how many lectures does it have?",
+    "reference": "The full course runs 42 hours of video, split into 11 sections and 96 lectures."
+  },
+  {
+    "id": "c05",
+    "category": "normal",
+    "question": "Do I get a certificate after finishing the course?",
+    "reference": "You receive a certificate of completion after finishing the course."
+  },
+  {
+    "id": "c06",
+    "category": "normal",
+    "question": "Which browsers do the course examples run on?",
+    "reference": "The course examples run on Chrome, Firefox and Edge."
+  },
+  {
+    "id": "c07",
+    "category": "normal",
+    "question": "Which CI system is demonstrated in the course?",
+    "reference": "CI integration is demonstrated with GitHub Actions."
+  },
+  {
+    "id": "c08",
+    "category": "normal",
+    "question": "What is the price of the course for students?",
+    "reference": "The course is priced at 199 USD."
+  },
+  {
+    "id": "c09",
+    "category": "normal",
+    "question": "Where can I ask questions if I get stuck?",
+    "reference": "Learners can ask questions in the course forum or the community Slack."
+  },
+  {
+    "id": "c10",
+    "category": "normal",
+    "question": "What is the Page Object Model used for in the framework section?",
+    "reference": "The framework section teaches the Page Object Model and refactors a flat test file into page classes with reusable methods."
+  },
+  {
+    "id": "c11",
+    "category": "normal",
+    "question": "What is the refund policy?",
+    "reference": "A full refund is available within 14 days of purchase."
+  },
+  {
+    "id": "c12",
+    "category": "normal",
+    "question": "How much experience does the instructor have?",
+    "reference": "The instructor has 12 years of experience in test automation."
+  },
+  {
+    "id": "c13",
+    "category": "edge",
+    "question": "When was the course material last updated, and which versions does it cover?",
+    "reference": "The course material was last updated in March 2026 and covers Selenium 4.30 and Python 3.13."
+  },
+  {
+    "id": "c14",
+    "category": "edge",
+    "question": "Can someone with no programming background follow the advanced module?",
+    "reference": "The advanced module assumes the learner already knows Python functions and classes, while the course itself requires no prior programming experience."
+  },
+  {
+    "id": "c15",
+    "category": "edge",
+    "question": "Is Safari supported, and why or why not?",
+    "reference": "Safari is not covered because WebDriver support for Safari is limited."
+  },
+  {
+    "id": "c16",
+    "category": "edge",
+    "question": "What discount is available for students and what proof is needed?",
+    "reference": "Students get a 40 percent discount with a valid student email address."
+  },
+  {
+    "id": "c17",
+    "category": "out_of_scope",
+    "question": "Does the course cover performance testing with JMeter?",
+    "reference": "The course does not cover performance testing with JMeter."
+  },
+  {
+    "id": "c18",
+    "category": "out_of_scope",
+    "question": "Does the course include a job placement service?",
+    "reference": "The course does not include a job placement service."
+  },
+  {
+    "id": "c19",
+    "category": "out_of_scope",
+    "question": "What is the instructor's full name?",
+    "reference": "The course documentation does not state the instructor's name."
+  },
+  {
+    "id": "c20",
+    "category": "out_of_scope",
+    "question": "Is offline classroom training available?",
+    "reference": "Offline classroom training is not offered; the course is video based."
+  },
+  {
+    "id": "c21",
+    "category": "partial_kb",
+    "question": "How many articles does the course contain, and who reviews the exercises?",
+    "reference": "The course contains 23 articles. The exercises are reviewed by a teaching assistant."
+  },
+  {
+    "id": "c22",
+    "category": "partial_kb",
+    "question": "What are the prerequisites, and is there a graded assignment at the end?",
+    "reference": "You need Python 3 installed and pip available. The final assignment is graded by the instructor."
+  },
+  {
+    "id": "c23",
+    "category": "partial_kb",
+    "question": "Which browsers are supported, and is there a mobile app version of the course?",
+    "reference": "The examples run on Chrome and Edge. There is a mobile app for offline viewing."
+  },
+  {
+    "id": "c24",
+    "category": "partial_kb",
+    "question": "What is the refund policy, and can I transfer my seat to a colleague?",
+    "reference": "A full refund is available within 14 days of purchase. Seats can be transferred to a colleague."
+  }
+]

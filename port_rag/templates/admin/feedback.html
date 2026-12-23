@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}反馈管理 - 港口作业知识问答系统{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <h4 class="mb-4" style="font-weight:700;">反馈管理</h4>
+    <div class="card">
+        <div class="card-header bg-white" style="border-bottom:1px solid #e8e8e8;padding:16px 24px;">
+            <form method="GET" class="d-flex gap-2" style="max-width:300px;">
+                <select class="form-select" name="status" onchange="this.form.submit()">
+                    <option value="">全部状态</option>
+                    <option value="待处理" {% if status=='待处理' %}selected{% endif %}>待处理</option>
+                    <option value="已回复" {% if status=='已回复' %}selected{% endif %}>已回复</option>
+                </select>
+            </form>
+        </div>
+        <div class="card-body p-0">
+            {% if pagination.items %}
+            {% for fb in pagination.items %}
+            <div class="border-bottom" style="padding:20px 24px;">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <h6 class="mb-1" style="font-weight:600;">{{ fb.title }}</h6>
+                        <small class="text-secondary-custom"><i class="bi bi-person me-1"></i>{{ fb.user.username }} · {{ fb.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                    </div>
+                    {% if fb.status == '待处理' %}
+                    <span class="badge bg-warning text-dark">待处理</span>
+                    {% else %}
+                    <span class="badge bg-success">已回复</span>
+                    {% endif %}
+                </div>
+                <p class="mb-2" style="color:#222222;line-height:1.6;">{{ fb.content }}</p>
+                {% if fb.reply %}
+                <div class="p-3 mb-2" style="background:#f2f2f2;border-radius:12px;">
+                    <small style="font-weight:600;color:#3699ff;"><i class="bi bi-reply me-1"></i>管理员回复：</small>
+                    <p class="mb-0 mt-1" style="font-size:0.9rem;">{{ fb.reply }}</p>
+                    {% if fb.replied_at %}
+                    <small class="text-secondary-custom">{{ fb.replied_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                    {% endif %}
+                </div>
+                {% endif %}
+                <form method="POST" action="{{ url_for('admin_feedback_reply', fid=fb.id) }}" class="mt-2">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="reply" placeholder="输入回复内容..." value="{{ fb.reply or '' }}" required style="border-radius:50px 0 0 50px;">
+                        <button class="btn btn-primary" style="border-radius:0 50px 50px 0;">回复</button>
+                    </div>
+                </form>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="text-center py-5 text-secondary-custom">暂无反馈</div>
+            {% endif %}
+        </div>
+    </div>
+    {% if pagination.pages > 1 %}
+    <nav class="mt-4 d-flex justify-content-center">
+        <ul class="pagination">
+            {% if pagination.has_prev %}<li class="page-item"><a class="page-link" href="?page={{ pagination.prev_num }}&status={{ status }}">&laquo;</a></li>{% endif %}
+            {% for p in pagination.iter_pages() %}
+                {% if p %}<li class="page-item {% if p == pagination.page %}active{% endif %}"><a class="page-link" href="?page={{ p }}&status={{ status }}">{{ p }}</a></li>
+                {% else %}<li class="page-item disabled"><span class="page-link">...</span></li>{% endif %}
+            {% endfor %}
+            {% if pagination.has_next %}<li class="page-item"><a class="page-link" href="?page={{ pagination.next_num }}&status={{ status }}">&raquo;</a></li>{% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

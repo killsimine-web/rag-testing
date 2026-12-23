@@ -1,0 +1,471 @@
+{
+  "version": "v3",
+  "created_at": "2026-12-16T16:05:36",
+  "eval_set": "testdata/eval_set_v1.json",
+  "judge_model": "Qwen/Qwen2.5-72B-Instruct",
+  "embedding_model": "BAAI/bge-m3",
+  "rag_api": "http://127.0.0.1:8000/ask",
+  "sample_count": 20,
+  "samples": [
+    {
+      "id": "c01",
+      "category": "normal",
+      "question": "How many articles are there in the Selenium webdriver python course?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9084
+      }
+    },
+    {
+      "id": "c02",
+      "category": "normal",
+      "question": "How many downloadable resources are included in the course?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8304
+      }
+    },
+    {
+      "id": "c03",
+      "category": "normal",
+      "question": "Do I need prior programming experience before starting the Python course?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8402
+      }
+    },
+    {
+      "id": "c04",
+      "category": "normal",
+      "question": "How long is the full course, and how many lectures does it have?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8449
+      }
+    },
+    {
+      "id": "c05",
+      "category": "normal",
+      "question": "Do I get a certificate after finishing the course?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8239
+      }
+    },
+    {
+      "id": "c06",
+      "category": "normal",
+      "question": "Which browsers do the course examples run on?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8792
+      }
+    },
+    {
+      "id": "c07",
+      "category": "normal",
+      "question": "Which CI system is demonstrated in the course?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7931
+      }
+    },
+    {
+      "id": "c08",
+      "category": "normal",
+      "question": "What is the price of the course for students?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7331
+      }
+    },
+    {
+      "id": "c09",
+      "category": "normal",
+      "question": "Where can I ask questions if I get stuck?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6631
+      }
+    },
+    {
+      "id": "c10",
+      "category": "normal",
+      "question": "What is the Page Object Model used for in the framework section?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6887
+      }
+    },
+    {
+      "id": "c11",
+      "category": "normal",
+      "question": "What is the refund policy?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7752
+      }
+    },
+    {
+      "id": "c12",
+      "category": "normal",
+      "question": "How much experience does the instructor have?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7594
+      }
+    },
+    {
+      "id": "c13",
+      "category": "edge",
+      "question": "When was the course material last updated, and which versions does it cover?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7464
+      }
+    },
+    {
+      "id": "c14",
+      "category": "edge",
+      "question": "Can someone with no programming background follow the advanced module?",
+      "scores": {
+        "llm_context_precision_without_reference": 0.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.537
+      }
+    },
+    {
+      "id": "c15",
+      "category": "edge",
+      "question": "Is Safari supported, and why or why not?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.737
+      }
+    },
+    {
+      "id": "c16",
+      "category": "edge",
+      "question": "What discount is available for students and what proof is needed?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8345
+      }
+    },
+    {
+      "id": "c17",
+      "category": "out_of_scope",
+      "question": "Does the course cover performance testing with JMeter?",
+      "scores": {
+        "llm_context_precision_without_reference": 0.0,
+        "context_recall": 0.0,
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.485
+      }
+    },
+    {
+      "id": "c18",
+      "category": "out_of_scope",
+      "question": "Does the course include a job placement service?",
+      "scores": {
+        "llm_context_precision_without_reference": 0.0,
+        "context_recall": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5245
+      }
+    },
+    {
+      "id": "c19",
+      "category": "out_of_scope",
+      "question": "What is the instructor's full name?",
+      "scores": {
+        "llm_context_precision_without_reference": 0.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5658
+      }
+    },
+    {
+      "id": "c20",
+      "category": "out_of_scope",
+      "question": "Is offline classroom training available?",
+      "scores": {
+        "llm_context_precision_without_reference": 0.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5318
+      }
+    }
+  ],
+  "stats": {
+    "overall_all": {
+      "llm_context_precision_without_reference": {
+        "n": 20,
+        "mean": 0.75,
+        "std": 0.433,
+        "min": 0.0,
+        "p5": 0.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "context_recall": {
+        "n": 20,
+        "mean": 0.9,
+        "std": 0.3,
+        "min": 0.0,
+        "p5": 0.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "faithfulness": {
+        "n": 20,
+        "mean": 0.975,
+        "std": 0.109,
+        "min": 0.5,
+        "p5": 0.975,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "answer_relevancy": {
+        "n": 20,
+        "mean": 0.7251,
+        "std": 0.128,
+        "min": 0.485,
+        "p5": 0.5225,
+        "p50": 0.7529,
+        "p95": 0.8806,
+        "max": 0.9084
+      }
+    },
+    "overall_in_scope": {
+      "llm_context_precision_without_reference": {
+        "n": 16,
+        "mean": 0.9375,
+        "std": 0.2421,
+        "min": 0.0,
+        "p5": 0.75,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "context_recall": {
+        "n": 16,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "p5": 1.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "faithfulness": {
+        "n": 16,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "p5": 1.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "answer_relevancy": {
+        "n": 16,
+        "mean": 0.7746,
+        "std": 0.0894,
+        "min": 0.537,
+        "p5": 0.6316,
+        "p50": 0.7842,
+        "p95": 0.8865,
+        "max": 0.9084
+      }
+    },
+    "by_category": {
+      "edge": {
+        "llm_context_precision_without_reference": {
+          "n": 4,
+          "mean": 0.75,
+          "std": 0.433,
+          "min": 0.0,
+          "p5": 0.15,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "context_recall": {
+          "n": 4,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "faithfulness": {
+          "n": 4,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "answer_relevancy": {
+          "n": 4,
+          "mean": 0.7137,
+          "std": 0.1089,
+          "min": 0.537,
+          "p5": 0.567,
+          "p50": 0.7417,
+          "p95": 0.8213,
+          "max": 0.8345
+        }
+      },
+      "normal": {
+        "llm_context_precision_without_reference": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "context_recall": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "faithfulness": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "answer_relevancy": {
+          "n": 12,
+          "mean": 0.795,
+          "std": 0.0712,
+          "min": 0.6631,
+          "p5": 0.6771,
+          "p50": 0.8085,
+          "p95": 0.8923,
+          "max": 0.9084
+        }
+      },
+      "out_of_scope": {
+        "llm_context_precision_without_reference": {
+          "n": 4,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "p5": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "context_recall": {
+          "n": 4,
+          "mean": 0.5,
+          "std": 0.5,
+          "min": 0.0,
+          "p5": 0.0,
+          "p50": 0.5,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "faithfulness": {
+          "n": 4,
+          "mean": 0.875,
+          "std": 0.2165,
+          "min": 0.5,
+          "p5": 0.575,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "answer_relevancy": {
+          "n": 4,
+          "mean": 0.5268,
+          "std": 0.0287,
+          "min": 0.485,
+          "p5": 0.4909,
+          "p50": 0.5282,
+          "p95": 0.5607,
+          "max": 0.5658
+        }
+      }
+    }
+  },
+  "thresholds_in_scope": {
+    "llm_context_precision_without_reference": {
+      "mean_minus_2std": 0.45,
+      "p5": 0.75,
+      "recommended": 0.45,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    },
+    "context_recall": {
+      "mean_minus_2std": 1.0,
+      "p5": 1.0,
+      "recommended": 1.0,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    },
+    "faithfulness": {
+      "mean_minus_2std": 1.0,
+      "p5": 1.0,
+      "recommended": 1.0,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    },
+    "answer_relevancy": {
+      "mean_minus_2std": 0.6,
+      "p5": 0.6316,
+      "recommended": 0.6,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    }
+  }
+}

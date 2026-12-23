@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑知识' if knowledge else '添加知识' }} - 港口作业知识问答系统{% endblock %}
+{% block content %}
+<div class="container-fluid" style="max-width:800px;">
+    <a href="{{ url_for('admin_knowledge') }}" class="btn btn-outline-secondary mb-3" style="border-radius:8px;"><i class="bi bi-arrow-left me-1"></i>返回列表</a>
+    <div class="card">
+        <div class="card-header bg-white" style="border-bottom:1px solid #e8e8e8;padding:16px 24px;">
+            <h5 class="mb-0" style="font-weight:600;">{{ '编辑知识' if knowledge else '添加知识' }}</h5>
+        </div>
+        <div class="card-body p-4">
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight:500;">标题</label>
+                    <input type="text" class="form-control" name="title" value="{{ knowledge.title if knowledge else '' }}" placeholder="请输入知识标题" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight:500;">分类</label>
+                    <select class="form-select" name="category">
+                        {% set cats = ['通用', '港口操作', '航运知识', '安全规范', '设备管理', '法规政策'] %}
+                        {% for c in cats %}
+                        <option value="{{ c }}" {% if knowledge and knowledge.category == c %}selected{% endif %}>{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label" style="font-weight:500;">内容</label>
+                    <textarea class="form-control" name="content" rows="12" placeholder="请输入知识内容..." required>{{ knowledge.content if knowledge else '' }}</textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>保存</button>
+                    <a href="{{ url_for('admin_knowledge') }}" class="btn btn-outline-secondary px-4">取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

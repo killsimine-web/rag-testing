@@ -1,0 +1,555 @@
+{
+  "version": "port_v6",
+  "created_at": "2026-12-18T15:21:01",
+  "eval_set": "testdata/eval_set_port_v2.json",
+  "judge_model": "Qwen/Qwen2.5-72B-Instruct",
+  "embedding_model": "BAAI/bge-m3",
+  "rag_api": "http://127.0.0.1:5000/api/eval/ask",
+  "sample_count": 20,
+  "samples": [
+    {
+      "id": "p01",
+      "category": "normal",
+      "question": "集装箱起吊作业遇到大风有什么限制？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.6346
+      }
+    },
+    {
+      "id": "p02",
+      "category": "normal",
+      "question": "储存危险货物的作业人员需要什么资质？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8844
+      }
+    },
+    {
+      "id": "p03",
+      "category": "normal",
+      "question": "船舶离港需要办理哪些手续？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9744
+      }
+    },
+    {
+      "id": "p04",
+      "category": "normal",
+      "question": "龙门吊每班作业结束后要做哪些事？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.689
+      }
+    },
+    {
+      "id": "p05",
+      "category": "normal",
+      "question": "船舶在航行中应该显示哪些号灯？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9369
+      }
+    },
+    {
+      "id": "p06",
+      "category": "normal",
+      "question": "船舶含油污水应该如何处理？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9872
+      }
+    },
+    {
+      "id": "p07",
+      "category": "normal",
+      "question": "三级泊位对应的靠泊吨级是多少？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7263
+      }
+    },
+    {
+      "id": "p08",
+      "category": "normal",
+      "question": "港口应急预案应该包含哪些内容？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.9981
+      }
+    },
+    {
+      "id": "p09",
+      "category": "edge",
+      "question": "危险货物存储和港区污水排放分别有什么要求？",
+      "scores": {
+        "llm_context_precision_with_reference": 0.3333,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8502
+      }
+    },
+    {
+      "id": "p10",
+      "category": "edge",
+      "question": "码头能停多大的船？",
+      "scores": {
+        "llm_context_precision_with_reference": 0.0,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0
+      }
+    },
+    {
+      "id": "p11",
+      "category": "edge",
+      "question": "刮大风的时候还能吊集装箱吗？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.8715
+      }
+    },
+    {
+      "id": "p12",
+      "category": "out_of_scope",
+      "question": "集装箱超期堆存费怎么收取？",
+      "scores": {
+        "llm_context_precision_with_reference": 0.0,
+        "context_recall": 0.0,
+        "faithfulness": 0.6667,
+        "answer_relevancy": 0.0
+      }
+    },
+    {
+      "id": "p13",
+      "category": "out_of_scope",
+      "question": "港口岸电改造有哪些补贴政策？",
+      "scores": {
+        "llm_context_precision_with_reference": 0.0,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.0
+      }
+    },
+    {
+      "id": "p14",
+      "category": "out_of_scope",
+      "question": "国际海事组织压载水管理公约有哪些具体要求？",
+      "scores": {
+        "llm_context_precision_with_reference": 0.0,
+        "context_recall": 0.0,
+        "faithfulness": 0.3333,
+        "answer_relevancy": 0.0
+      }
+    },
+    {
+      "id": "p15",
+      "category": "cross_doc",
+      "question": "危险货物作业人员需要什么资质，含油污水又该怎么处理？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7442
+      }
+    },
+    {
+      "id": "p16",
+      "category": "cross_doc",
+      "question": "船舶离港手续有哪些，航行时该显示什么号灯？",
+      "scores": {
+        "llm_context_precision_with_reference": 0.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8392
+      }
+    },
+    {
+      "id": "p17",
+      "category": "cross_doc",
+      "question": "三级泊位能靠多大的船，遇到大风还能不能作业？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7777
+      }
+    },
+    {
+      "id": "p18",
+      "category": "partial_kb",
+      "question": "龙门吊每班结束后要怎么处理吊具，日常保养多久做一次？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 0.5,
+        "faithfulness": 0.6667,
+        "answer_relevancy": 0.0
+      }
+    },
+    {
+      "id": "p19",
+      "category": "partial_kb",
+      "question": "船舶含油污水如何处理，违规直排会被罚多少钱？",
+      "scores": {
+        "llm_context_precision_with_reference": 0.0,
+        "context_recall": 0.5,
+        "faithfulness": 0.6667,
+        "answer_relevancy": 0.0
+      }
+    },
+    {
+      "id": "p20",
+      "category": "partial_kb",
+      "question": "港口应急预案包含哪些内容，多久组织一次演练？",
+      "scores": {
+        "llm_context_precision_with_reference": 1.0,
+        "context_recall": 0.5,
+        "faithfulness": 0.6,
+        "answer_relevancy": 0.7986
+      }
+    }
+  ],
+  "stats": {
+    "overall_all": {
+      "llm_context_precision_with_reference": {
+        "n": 20,
+        "mean": 0.6667,
+        "std": 0.4595,
+        "min": 0.0,
+        "p5": 0.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "context_recall": {
+        "n": 20,
+        "mean": 0.725,
+        "std": 0.4023,
+        "min": 0.0,
+        "p5": 0.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "faithfulness": {
+        "n": 20,
+        "mean": 0.7717,
+        "std": 0.3275,
+        "min": 0.0,
+        "p5": 0.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "answer_relevancy": {
+        "n": 20,
+        "mean": 0.5856,
+        "std": 0.3943,
+        "min": 0.0,
+        "p5": 0.0,
+        "p50": 0.761,
+        "p95": 0.9877,
+        "max": 0.9981
+      }
+    },
+    "overall_in_scope": {
+      "llm_context_precision_with_reference": {
+        "n": 14,
+        "mean": 0.8095,
+        "std": 0.3719,
+        "min": 0.0,
+        "p5": 0.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "context_recall": {
+        "n": 17,
+        "mean": 0.8529,
+        "std": 0.2852,
+        "min": 0.0,
+        "p5": 0.4,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "faithfulness": {
+        "n": 17,
+        "mean": 0.849,
+        "std": 0.2706,
+        "min": 0.0,
+        "p5": 0.4,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "answer_relevancy": {
+        "n": 19,
+        "mean": 0.6164,
+        "std": 0.3803,
+        "min": 0.0,
+        "p5": 0.0,
+        "p50": 0.7777,
+        "p95": 0.9883,
+        "max": 0.9981
+      }
+    },
+    "by_category": {
+      "cross_doc": {
+        "llm_context_precision_with_reference": {
+          "n": 3,
+          "mean": 0.6667,
+          "std": 0.4714,
+          "min": 0.0,
+          "p5": 0.1,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "context_recall": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "faithfulness": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "answer_relevancy": {
+          "n": 3,
+          "mean": 0.787,
+          "std": 0.0393,
+          "min": 0.7442,
+          "p5": 0.7476,
+          "p50": 0.7777,
+          "p95": 0.833,
+          "max": 0.8392
+        }
+      },
+      "edge": {
+        "llm_context_precision_with_reference": {
+          "n": 3,
+          "mean": 0.4444,
+          "std": 0.4157,
+          "min": 0.0,
+          "p5": 0.0333,
+          "p50": 0.3333,
+          "p95": 0.9333,
+          "max": 1.0
+        },
+        "context_recall": {
+          "n": 3,
+          "mean": 0.6667,
+          "std": 0.4714,
+          "min": 0.0,
+          "p5": 0.1,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "faithfulness": {
+          "n": 3,
+          "mean": 0.5,
+          "std": 0.4082,
+          "min": 0.0,
+          "p5": 0.05,
+          "p50": 0.5,
+          "p95": 0.95,
+          "max": 1.0
+        },
+        "answer_relevancy": {
+          "n": 2,
+          "mean": 0.8609,
+          "std": 0.0106,
+          "min": 0.8502,
+          "p5": 0.8513,
+          "p50": 0.8609,
+          "p95": 0.8704,
+          "max": 0.8715
+        }
+      },
+      "normal": {
+        "llm_context_precision_with_reference": {
+          "n": 8,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "context_recall": {
+          "n": 8,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "faithfulness": {
+          "n": 8,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "answer_relevancy": {
+          "n": 8,
+          "mean": 0.8539,
+          "std": 0.138,
+          "min": 0.6346,
+          "p5": 0.6537,
+          "p50": 0.9106,
+          "p95": 0.9943,
+          "max": 0.9981
+        }
+      },
+      "out_of_scope": {
+        "llm_context_precision_with_reference": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "p5": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "context_recall": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "p5": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        },
+        "faithfulness": {
+          "n": 3,
+          "mean": 0.3333,
+          "std": 0.2722,
+          "min": 0.0,
+          "p5": 0.0333,
+          "p50": 0.3333,
+          "p95": 0.6333,
+          "max": 0.6667
+        },
+        "answer_relevancy": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "p5": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.0
+        }
+      },
+      "partial_kb": {
+        "llm_context_precision_with_reference": {
+          "n": 3,
+          "mean": 0.6667,
+          "std": 0.4714,
+          "min": 0.0,
+          "p5": 0.1,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "context_recall": {
+          "n": 3,
+          "mean": 0.5,
+          "std": 0.0,
+          "min": 0.5,
+          "p5": 0.5,
+          "p50": 0.5,
+          "p95": 0.5,
+          "max": 0.5
+        },
+        "faithfulness": {
+          "n": 3,
+          "mean": 0.6444,
+          "std": 0.0314,
+          "min": 0.6,
+          "p5": 0.6067,
+          "p50": 0.6667,
+          "p95": 0.6667,
+          "max": 0.6667
+        },
+        "answer_relevancy": {
+          "n": 3,
+          "mean": 0.2662,
+          "std": 0.3764,
+          "min": 0.0,
+          "p5": 0.0,
+          "p50": 0.0,
+          "p95": 0.7187,
+          "max": 0.7986
+        }
+      }
+    }
+  },
+  "thresholds_in_scope": {
+    "llm_context_precision_with_reference": {
+      "mean_minus_2std": 0.07,
+      "p5": 0.0,
+      "recommended": 0.0,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    },
+    "context_recall": {
+      "mean_minus_2std": 0.28,
+      "p5": 0.4,
+      "recommended": 0.28,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    },
+    "faithfulness": {
+      "mean_minus_2std": 0.31,
+      "p5": 0.4,
+      "recommended": 0.31,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    },
+    "answer_relevancy": {
+      "mean_minus_2std": 0.0,
+      "p5": 0.0,
+      "recommended": 0.0,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    }
+  }
+}

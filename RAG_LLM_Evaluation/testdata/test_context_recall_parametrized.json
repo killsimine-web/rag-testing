@@ -1,0 +1,18 @@
+[
+                             {
+                                 "question": "How many articles are there in the Selenium webdriver python course?",
+                                 "reference": "There are 23 articles in the course."
+                             },
+                             {
+                                 "question": "What are the requirements for the Python course?",
+                                 "reference": "The course requires no prior programming experience and Python installation."
+                             },
+                             {
+                                "question": "How many downloadable resources are included in the course?",
+                                "reference": "Learners get 15 downloadable resources."
+                            },
+                            {
+                                "question": "Does the course provide a certificate signed by the instructor?",
+                                "reference": "The course provides a certificate of completion signed by the instructor."
+                            }
+                         ]

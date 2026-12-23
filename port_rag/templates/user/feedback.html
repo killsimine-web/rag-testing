@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}意见反馈 - 港口作业知识问答系统{% endblock %}
+{% block content %}
+<div class="container-fluid" style="max-width:1000px;">
+    <h4 class="mb-4" style="font-weight:700;">意见反馈</h4>
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-header bg-white" style="border-bottom:1px solid #e8e8e8;padding:16px 24px;">
+                    <h6 class="mb-0" style="font-weight:600;">提交反馈</h6>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label" style="font-weight:500;">标题</label>
+                            <input type="text" class="form-control" name="title" placeholder="请输入反馈标题" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" style="font-weight:500;">内容</label>
+                            <textarea class="form-control" name="content" rows="5" placeholder="请详细描述您的意见或建议..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-send me-2"></i>提交反馈</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-header bg-white" style="border-bottom:1px solid #e8e8e8;padding:16px 24px;">
+                    <h6 class="mb-0" style="font-weight:600;">我的反馈记录</h6>
+                </div>
+                <div class="card-body p-0">
+                    {% if feedbacks %}
+                    <div class="list-group list-group-flush">
+                        {% for fb in feedbacks %}
+                        <div class="list-group-item border-0" style="padding:16px 24px;">
+                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                <h6 class="mb-0" style="font-weight:500;">{{ fb.title }}</h6>
+                                {% if fb.status == '待处理' %}
+                                <span class="badge bg-warning text-dark">待处理</span>
+                                {% elif fb.status == '已回复' %}
+                                <span class="badge bg-success">已回复</span>
+                                {% endif %}
+                            </div>
+                            <p class="text-secondary-custom mb-1" style="font-size:0.88rem;">{{ fb.content[:100] }}{% if fb.content|length > 100 %}...{% endif %}</p>
+                            <small class="text-secondary-custom">{{ fb.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                            {% if fb.reply %}
+                            <div class="mt-2 p-3" style="background:#f2f2f2;border-radius:12px;">
+                                <small style="font-weight:600;color:#3699ff;"><i class="bi bi-reply me-1"></i>管理员回复：</small>
+                                <p class="mb-0 mt-1" style="font-size:0.88rem;">{{ fb.reply }}</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5 text-secondary-custom">暂无反馈记录</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}港口作业知识问答系统{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/adminlte.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/all.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sweetalert2.min.css') }}">
+    <style>
+        :root {
+            --primary-text: #222222;
+            --secondary-text: #6a6a6a;
+            --border-color: #c1c1c1;
+            --bg-secondary: #f2f2f2;
+            --card-shadow: rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px, rgba(0,0,0,0.1) 0 4px 8px;
+        }
+        body { background: #ffffff; color: var(--primary-text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        .card { border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--card-shadow); }
+        .card-header { border-radius: 20px 20px 0 0 !important; }
+        .btn { border-radius: 8px; }
+        .form-control, .form-select { border-radius: 50px; border-color: var(--border-color); }
+        textarea.form-control { border-radius: 16px; }
+        .text-secondary-custom { color: var(--secondary-text) !important; }
+        .bg-secondary-custom { background-color: var(--bg-secondary) !important; }
+
+        /* Admin sidebar dark */
+        .main-sidebar { background: #1e1e2d !important; }
+        .main-sidebar .nav-link { color: rgba(255,255,255,0.7) !important; border-radius: 8px; margin: 2px 8px; }
+        .main-sidebar .nav-link:hover { background: rgba(255,255,255,0.1) !important; color: #fff !important; }
+        .main-sidebar .nav-link.active { background: #3699ff !important; color: #fff !important; }
+        .main-sidebar .nav-header { color: rgba(255,255,255,0.4) !important; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .main-sidebar .brand-link { border-bottom: 1px solid rgba(255,255,255,0.1); color: #fff !important; }
+        .main-sidebar .nav-icon { color: rgba(255,255,255,0.5) !important; }
+        .main-sidebar .nav-link.active .nav-icon { color: #fff !important; }
+
+        /* User top navbar */
+        .user-navbar { background: #ffffff !important; border-bottom: 1px solid var(--border-color); box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+        .user-navbar .nav-link { color: var(--primary-text) !important; font-weight: 500; padding: 0.6rem 1rem; border-radius: 8px; margin: 0 2px; }
+        .user-navbar .nav-link:hover { background: var(--bg-secondary); }
+        .user-navbar .nav-link.active { background: #3699ff; color: #fff !important; }
+
+        .content-wrapper { background: #ffffff !important; }
+        .main-footer { background: #ffffff; border-top: 1px solid var(--border-color); color: var(--secondary-text); }
+
+        .page-link { border-radius: 8px; margin: 0 2px; border-color: var(--border-color); color: var(--primary-text); }
+        .page-item.active .page-link { background: #3699ff; border-color: #3699ff; }
+
+        .badge { border-radius: 50px; }
+        .table th { font-weight: 600; color: var(--primary-text); border-color: var(--border-color); }
+        .table td { color: var(--primary-text); border-color: #e8e8e8; vertical-align: middle; }
+
+        .stat-card { transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-2px); }
+        .stat-card .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+
+        .flash-messages { position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="layout-fixed">
+<div class="wrapper">
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert" style="border-radius:12px;box-shadow:var(--card-shadow);">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    {% if session.get('role') == 'admin' %}
+    <!-- Admin Sidebar -->
+    <aside class="main-sidebar elevation-4">
+        <a href="{{ url_for('admin_dashboard') }}" class="brand-link text-center" style="text-decoration:none;padding:14px 8px;">
+            <i class="fas fa-anchor" style="font-size:1.4rem;"></i>
+            <span class="brand-text ms-2" style="font-weight:700;font-size:1.05rem;">港口问答管理</span>
+        </a>
+        <div class="sidebar" style="padding-top:10px;">
+            <nav>
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+                    <li class="nav-item">
+                        <a href="{{ url_for('admin_dashboard') }}" class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}">
+                            <i class="nav-icon bi bi-speedometer2"></i><p class="ms-2">仪表盘</p>
+                        </a>
+                    </li>
+                    <li class="nav-header">内容管理</li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('admin_knowledge') }}" class="nav-link {% if 'knowledge' in request.endpoint %}active{% endif %}">
+                            <i class="nav-icon bi bi-book"></i><p class="ms-2">知识库管理</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('admin_announcements') }}" class="nav-link {% if 'announcement' in request.endpoint %}active{% endif %}">
+                            <i class="nav-icon bi bi-megaphone"></i><p class="ms-2">公告管理</p>
+                        </a>
+                    </li>
+                    <li class="nav-header">用户服务</li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('admin_feedback') }}" class="nav-link {% if 'feedback' in request.endpoint %}active{% endif %}">
+                            <i class="nav-icon bi bi-chat-dots"></i><p class="ms-2">反馈管理</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('admin_users') }}" class="nav-link {% if 'user' in request.endpoint and 'admin' in request.endpoint %}active{% endif %}">
+                            <i class="nav-icon bi bi-people"></i><p class="ms-2">用户管理</p>
+                        </a>
+                    </li>
+                    <li class="nav-header">系统</li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('admin_logs') }}" class="nav-link {% if 'logs' in request.endpoint %}active{% endif %}">
+                            <i class="nav-icon bi bi-journal-text"></i><p class="ms-2">问答日志</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ url_for('admin_system') }}" class="nav-link {% if 'system' in request.endpoint %}active{% endif %}">
+                            <i class="nav-icon bi bi-gear"></i><p class="ms-2">系统管理</p>
+                        </a>
+                    </li>
+                    <li class="nav-item mt-3">
+                        <a href="{{ url_for('logout') }}" class="nav-link text-danger">
+                            <i class="nav-icon bi bi-box-arrow-left"></i><p class="ms-2">退出登录</p>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Admin Navbar -->
+    <nav class="main-header navbar navbar-expand" style="background:#fff;border-bottom:1px solid var(--border-color);">
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars" style="color:var(--primary-text);"></i></a></li>
+        </ul>
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item d-flex align-items-center me-3">
+                <span style="color:var(--secondary-text);font-size:0.9rem;"><i class="bi bi-person-circle me-1"></i>{{ session.get('username','') }}</span>
+            </li>
+        </ul>
+    </nav>
+    {% endif %}
+
+    {% if session.get('role') == 'user' %}
+    <!-- User Top Navbar -->
+    <nav class="main-header navbar navbar-expand-lg user-navbar sticky-top" style="min-height:60px;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('user_dashboard') }}" style="font-weight:700;color:var(--primary-text);font-size:1.1rem;">
+                <i class="fas fa-anchor me-2" style="color:#3699ff;"></i>港口作业知识问答
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#userNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="userNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'user_dashboard' %}active{% endif %}" href="{{ url_for('user_dashboard') }}">
+                            <i class="bi bi-house me-1"></i>首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'user_chat' %}active{% endif %}" href="{{ url_for('user_chat') }}">
+                            <i class="bi bi-chat-left-text me-1"></i>智能问答
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'user_image' %}active{% endif %}" href="{{ url_for('user_image') }}">
+                            <i class="bi bi-image me-1"></i>图片识别
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'user_history' %}active{% endif %}" href="{{ url_for('user_history') }}">
+                            <i class="bi bi-clock-history me-1"></i>历史记录
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'announcement' in request.endpoint %}active{% endif %}" href="{{ url_for('user_announcements') }}">
+                            <i class="bi bi-megaphone me-1"></i>公告
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'user_feedback' %}active{% endif %}" href="{{ url_for('user_feedback') }}">
+                            <i class="bi bi-send me-1"></i>反馈
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'user_profile' %}active{% endif %}" href="{{ url_for('user_profile') }}">
+                            <i class="bi bi-person-circle me-1"></i>{{ session.get('username','') }}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('logout') }}" style="color:#dc3545 !important;">
+                            <i class="bi bi-box-arrow-right me-1"></i>退出
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+
+    <!-- Content -->
+    <div class="content-wrapper" style="{% if session.get('role') == 'user' %}margin-left:0;{% endif %}">
+        <div class="content" style="padding:24px;">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer text-center" style="{% if session.get('role') == 'user' %}margin-left:0;{% endif %}">
+        <span>&copy; 2026 基于WebAgent的港口作业知识问答系统</span>
+    </footer>
+</div>
+
+<script src="{{ url_for('static', filename='js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/adminlte.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/sweetalert2.all.min.js') }}"></script>
+<script>
+    // Auto-dismiss flash messages
+    setTimeout(function(){ document.querySelectorAll('.flash-messages .alert').forEach(el => { new bootstrap.Alert(el).close(); }); }, 3000);
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

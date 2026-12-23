@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - 港口作业知识问答系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/all.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap-icons.min.css') }}">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #e8f4f8 0%, #f0f4ff 50%, #f8f0ff 100%); font-family: 'Segoe UI', system-ui, sans-serif; }
+        .login-container { width: 100%; max-width: 420px; padding: 20px; }
+        .login-card { background: #fff; border-radius: 20px; padding: 48px 40px; box-shadow: rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px, rgba(0,0,0,0.1) 0 4px 8px; }
+        .login-header { text-align: center; margin-bottom: 36px; }
+        .login-header .icon { width: 64px; height: 64px; background: linear-gradient(135deg, #3699ff, #0066cc); border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+        .login-header .icon i { font-size: 28px; color: #fff; }
+        .login-header h2 { font-size: 1.4rem; font-weight: 700; color: #222222; margin-bottom: 6px; }
+        .login-header p { color: #6a6a6a; font-size: 0.9rem; }
+        .form-control { border-radius: 50px; border: 1px solid #c1c1c1; padding: 12px 20px; font-size: 0.95rem; transition: border-color 0.2s; }
+        .form-control:focus { border-color: #3699ff; box-shadow: 0 0 0 3px rgba(54,153,255,0.15); }
+        .form-label { font-weight: 500; color: #222222; margin-bottom: 6px; font-size: 0.9rem; }
+        .btn-primary { background: #3699ff; border: none; border-radius: 50px; padding: 12px; font-weight: 600; font-size: 1rem; transition: background 0.2s; }
+        .btn-primary:hover { background: #1a7fe6; }
+        .login-footer { text-align: center; margin-top: 24px; }
+        .login-footer a { color: #3699ff; text-decoration: none; font-weight: 500; }
+        .login-footer a:hover { text-decoration: underline; }
+        .alert { border-radius: 12px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="icon"><i class="fas fa-anchor"></i></div>
+                <h2>港口作业知识问答系统</h2>
+                <p>基于WebAgent的智能问答平台</p>
+            </div>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show mb-3" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">用户名</label>
+                    <input type="text" class="form-control" name="username" placeholder="请输入用户名" required autofocus>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">密码</label>
+                    <input type="password" class="form-control" name="password" placeholder="请输入密码" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">登 录</button>
+            </form>
+            <div class="login-footer">
+                <span style="color:#6a6a6a;font-size:0.9rem;">还没有账号？</span>
+                <a href="{{ url_for('register') }}">立即注册</a>
+            </div>
+        </div>
+        <p class="text-center mt-3" style="color:#6a6a6a;font-size:0.8rem;">&copy; 2026 基于WebAgent的港口作业知识问答系统</p>
+    </div>
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

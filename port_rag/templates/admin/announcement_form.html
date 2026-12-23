@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑公告' if announcement else '发布公告' }} - 港口作业知识问答系统{% endblock %}
+{% block content %}
+<div class="container-fluid" style="max-width:800px;">
+    <a href="{{ url_for('admin_announcements') }}" class="btn btn-outline-secondary mb-3" style="border-radius:8px;"><i class="bi bi-arrow-left me-1"></i>返回列表</a>
+    <div class="card">
+        <div class="card-header bg-white" style="border-bottom:1px solid #e8e8e8;padding:16px 24px;">
+            <h5 class="mb-0" style="font-weight:600;">{{ '编辑公告' if announcement else '发布公告' }}</h5>
+        </div>
+        <div class="card-body p-4">
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight:500;">标题</label>
+                    <input type="text" class="form-control" name="title" value="{{ announcement.title if announcement else '' }}" placeholder="请输入公告标题" required>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label" style="font-weight:500;">分类</label>
+                        <select class="form-select" name="category">
+                            {% set cats = ['通知', '公告', '规章'] %}
+                            {% for c in cats %}
+                            <option value="{{ c }}" {% if announcement and announcement.category == c %}selected{% endif %}>{{ c }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" style="font-weight:500;">置顶</label>
+                        <select class="form-select" name="is_top">
+                            <option value="0" {% if not announcement or not announcement.is_top %}selected{% endif %}>否</option>
+                            <option value="1" {% if announcement and announcement.is_top %}selected{% endif %}>是</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label" style="font-weight:500;">内容</label>
+                    <textarea class="form-control" name="content" rows="12" placeholder="请输入公告内容..." required>{{ announcement.content if announcement else '' }}</textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>{{ '更新' if announcement else '发布' }}</button>
+                    <a href="{{ url_for('admin_announcements') }}" class="btn btn-outline-secondary px-4">取消</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

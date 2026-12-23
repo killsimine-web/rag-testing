@@ -1,0 +1,189 @@
+{
+  "version": "v1",
+  "created_at": "2026-12-16T15:11:48",
+  "eval_set": "testdata/eval_set_v1.json",
+  "judge_model": "Qwen/Qwen2.5-72B-Instruct",
+  "embedding_model": "BAAI/bge-m3",
+  "rag_api": "http://127.0.0.1:8000/ask",
+  "sample_count": 2,
+  "samples": [
+    {
+      "id": "c01",
+      "category": "normal",
+      "question": "How many articles are there in the Selenium webdriver python course?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.8478
+      }
+    },
+    {
+      "id": "c02",
+      "category": "normal",
+      "question": "How many downloadable resources are included in the course?",
+      "scores": {
+        "llm_context_precision_without_reference": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.795
+      }
+    }
+  ],
+  "stats": {
+    "overall_all": {
+      "llm_context_precision_without_reference": {
+        "n": 2,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "p5": 1.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "context_recall": {
+        "n": 2,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "p5": 1.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "faithfulness": {
+        "n": 2,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "p5": 1.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "answer_relevancy": {
+        "n": 2,
+        "mean": 0.8214,
+        "std": 0.0264,
+        "min": 0.795,
+        "p5": 0.7976,
+        "p50": 0.8214,
+        "p95": 0.8452,
+        "max": 0.8478
+      }
+    },
+    "overall_in_scope": {
+      "llm_context_precision_without_reference": {
+        "n": 2,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "p5": 1.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "context_recall": {
+        "n": 2,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "p5": 1.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "faithfulness": {
+        "n": 2,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "p5": 1.0,
+        "p50": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "answer_relevancy": {
+        "n": 2,
+        "mean": 0.8214,
+        "std": 0.0264,
+        "min": 0.795,
+        "p5": 0.7976,
+        "p50": 0.8214,
+        "p95": 0.8452,
+        "max": 0.8478
+      }
+    },
+    "by_category": {
+      "normal": {
+        "llm_context_precision_without_reference": {
+          "n": 2,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "context_recall": {
+          "n": 2,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "faithfulness": {
+          "n": 2,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "p5": 1.0,
+          "p50": 1.0,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "answer_relevancy": {
+          "n": 2,
+          "mean": 0.8214,
+          "std": 0.0264,
+          "min": 0.795,
+          "p5": 0.7976,
+          "p50": 0.8214,
+          "p95": 0.8452,
+          "max": 0.8478
+        }
+      }
+    }
+  },
+  "thresholds_in_scope": {
+    "llm_context_precision_without_reference": {
+      "mean_minus_2std": 1.0,
+      "p5": 1.0,
+      "recommended": 1.0,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    },
+    "context_recall": {
+      "mean_minus_2std": 1.0,
+      "p5": 1.0,
+      "recommended": 1.0,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    },
+    "faithfulness": {
+      "mean_minus_2std": 1.0,
+      "p5": 1.0,
+      "recommended": 1.0,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    },
+    "answer_relevancy": {
+      "mean_minus_2std": 0.77,
+      "p5": 0.7976,
+      "recommended": 0.77,
+      "note": "样本量小时 mean-2std 可能低于 p5，取两者较小值更保守"
+    }
+  }
+}

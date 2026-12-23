@@ -1,0 +1,44 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.nltk_cache/
+nltk_data/
+
+# ---------- 虚拟环境 ----------
+.venv/
+**/.venv/
+venv/
+
+# ---------- 密钥与本地配置（绝不提交） ----------
+.env
+**/.env
+!.env.example
+
+# ---------- 运行产物 ----------
+*.log
+*.log.err
+server.log
+mock.log
+*.csv
+!port_rag/tests/*.csv
+locust_report*
+models.json
+
+# ---------- 数据库（含用户密码哈希，绝不提交） ----------
+*.db
+*.sqlite
+*.sqlite3
+
+# ---------- 本地工具链 ----------
+.pythons/
+
+# ---------- 毕设原件目录：仓库里保留 port_rag 这份改进版即可 ----------
+基于WebAgent的港口作业知识问答系统/
+
+# ---------- 编辑器与系统 ----------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

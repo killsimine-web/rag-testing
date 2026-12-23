@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}用户管理 - 港口作业知识问答系统{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 style="font-weight:700;" class="mb-0">用户管理</h4>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal"><i class="bi bi-plus-lg me-1"></i>添加用户</button>
+    </div>
+    <div class="card">
+        <div class="card-header bg-white" style="border-bottom:1px solid #e8e8e8;padding:16px 24px;">
+            <form method="GET" class="d-flex gap-2" style="max-width:400px;">
+                <input type="text" class="form-control" name="keyword" value="{{ keyword }}" placeholder="搜索用户名...">
+                <button class="btn btn-primary" style="white-space:nowrap;"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead><tr style="background:#f8f8f8;"><th style="padding:12px 24px;width:60px;">ID</th><th>用户名</th><th style="width:100px;">角色</th><th style="width:100px;">状态</th><th style="width:160px;">注册时间</th><th style="width:200px;">操作</th></tr></thead>
+                    <tbody>
+                        {% for u in pagination.items %}
+                        <tr>
+                            <td style="padding:12px 24px;">{{ u.id }}</td>
+                            <td style="font-weight:500;">{{ u.username }}</td>
+                            <td>{% if u.role == 'admin' %}<span class="badge bg-primary">管理员</span>{% else %}<span class="badge bg-secondary">用户</span>{% endif %}</td>
+                            <td>{% if u.status == 1 %}<span class="badge bg-success">正常</span>{% else %}<span class="badge bg-danger">禁用</span>{% endif %}</td>
+                            <td class="text-secondary-custom">{{ u.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary me-1" style="border-radius:6px;" data-bs-toggle="modal" data-bs-target="#editUserModal{{ u.id }}"><i class="bi bi-pencil"></i></button>
+                                {% if u.role != 'admin' %}
+                                <form method="POST" action="{{ url_for('admin_user_delete', uid=u.id) }}" style="display:inline;" onsubmit="return confirm('确认删除用户 {{ u.username }}？关联数据将一并删除。')">
+                                    <button class="btn btn-sm btn-outline-danger" style="border-radius:6px;"><i class="bi bi-trash"></i></button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <!-- Edit Modal -->
+                        <div class="modal fade" id="editUserModal{{ u.id }}" tabindex="-1">
+                            <div class="modal-dialog"><div class="modal-content" style="border-radius:20px;">
+                                <div class="modal-header" style="border-bottom:1px solid #e8e8e8;"><h5 class="modal-title" style="font-weight:600;">编辑用户 - {{ u.username }}</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                                <form method="POST" action="{{ url_for('admin_user_edit', uid=u.id) }}">
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <label class="form-label" style="font-weight:500;">角色</label>
+                                        <select class="form-select" name="role">
+                                            <option value="user" {% if u.role=='user' %}selected{% endif %}>用户</option>
+                                            <option value="admin" {% if u.role=='admin' %}selected{% endif %}>管理员</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" style="font-weight:500;">状态</label>
+                                        <select class="form-select" name="status">
+                                            <option value="1" {% if u.status==1 %}selected{% endif %}>正常</option>
+                                            <option value="0" {% if u.status==0 %}selected{% endif %}>禁用</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" style="font-weight:500;">重置密码（留空则不修改）</label>
+                                        <input type="text" class="form-control" name="password" placeholder="输入新密码...">
+                                    </div>
+                                </div>
+                                <div class="modal-footer" style="border-top:1px solid #e8e8e8;">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+                                    <button type="submit" class="btn btn-primary">保存</button>
+                                </div>
+                                </form>
+                            </div></div>
+                        </div>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if not pagination.items %}
+            <div class="text-center py-5 text-secondary-custom">暂无用户</div>
+            {% endif %}
+        </div>
+    </div>
+    {% if pagination.pages > 1 %}
+    <nav class="mt-4 d-flex justify-content-center">
+        <ul class="pagination">
+            {% if pagination.has_prev %}<li class="page-item"><a class="page-link" href="?page={{ pagination.prev_num }}&keyword={{ keyword }}">&laquo;</a></li>{% endif %}
+            {% for p in pagination.iter_pages() %}
+                {% if p %}<li class="page-item {% if p == pagination.page %}active{% endif %}"><a class="page-link" href="?page={{ p }}&keyword={{ keyword }}">{{ p }}</a></li>
+                {% else %}<li class="page-item disabled"><span class="page-link">...</span></li>{% endif %}
+            {% endfor %}
+            {% if pagination.has_next %}<li class="page-item"><a class="page-link" href="?page={{ pagination.next_num }}&keyword={{ keyword }}">&raquo;</a></li>{% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+<!-- Add User Modal -->
+<div class="modal fade" id="addUserModal" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content" style="border-radius:20px;">
+        <div class="modal-header" style="border-bottom:1px solid #e8e8e8;"><h5 class="modal-title" style="font-weight:600;">添加用户</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <form method="POST" action="{{ url_for('admin_user_add') }}">
+        <div class="modal-body">
+            <div class="mb-3">
+                <label class="form-label" style="font-weight:500;">用户名</label>
+                <input type="text" class="form-control" name="username" placeholder="请输入用户名" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" style="font-weight:500;">密码</label>
+                <input type="text" class="form-control" name="password" placeholder="请输入密码" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" style="font-weight:500;">角色</label>
+                <select class="form-select" name="role">
+                    <option value="user">用户</option>
+                    <option value="admin">管理员</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer" style="border-top:1px solid #e8e8e8;">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+            <button type="submit" class="btn btn-primary">添加</button>
+        </div>
+        </form>
+    </div></div>
+</div>
+{% endblock %}

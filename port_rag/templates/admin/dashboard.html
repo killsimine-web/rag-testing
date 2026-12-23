@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}管理后台 - 港口作业知识问答系统{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <div class="mb-4">
+        <h4 style="font-weight:700;">仪表盘</h4>
+        <p class="text-secondary-custom">系统数据概览</p>
+    </div>
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon me-3" style="background:rgba(54,153,255,0.1);color:#3699ff;"><i class="bi bi-people"></i></div>
+                    <div>
+                        <div style="font-size:1.6rem;font-weight:700;">{{ user_count }}</div>
+                        <div class="text-secondary-custom" style="font-size:0.85rem;">注册用户</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon me-3" style="background:rgba(40,199,111,0.1);color:#28c76f;"><i class="bi bi-chat-left-text"></i></div>
+                    <div>
+                        <div style="font-size:1.6rem;font-weight:700;">{{ chat_count }}</div>
+                        <div class="text-secondary-custom" style="font-size:0.85rem;">对话数量</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon me-3" style="background:rgba(255,159,67,0.1);color:#ff9f43;"><i class="bi bi-chat-dots"></i></div>
+                    <div>
+                        <div style="font-size:1.6rem;font-weight:700;">{{ msg_count }}</div>
+                        <div class="text-secondary-custom" style="font-size:0.85rem;">消息总数</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon me-3" style="background:rgba(234,84,85,0.1);color:#ea5455;"><i class="bi bi-exclamation-circle"></i></div>
+                    <div>
+                        <div style="font-size:1.6rem;font-weight:700;">{{ pending_fb }}</div>
+                        <div class="text-secondary-custom" style="font-size:0.85rem;">待处理反馈</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon me-3" style="background:rgba(115,103,240,0.1);color:#7367f0;"><i class="bi bi-book"></i></div>
+                    <div>
+                        <div style="font-size:1.6rem;font-weight:700;">{{ knowledge_count }}</div>
+                        <div class="text-secondary-custom" style="font-size:0.85rem;">知识条目</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon me-3" style="background:rgba(0,207,232,0.1);color:#00cfe8;"><i class="bi bi-megaphone"></i></div>
+                    <div>
+                        <div style="font-size:1.6rem;font-weight:700;">{{ announcement_count }}</div>
+                        <div class="text-secondary-custom" style="font-size:0.85rem;">公告数量</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card">
+                <div class="card-body d-flex align-items-center">
+                    <div class="stat-icon me-3" style="background:rgba(255,159,67,0.1);color:#ff9f43;"><i class="bi bi-send"></i></div>
+                    <div>
+                        <div style="font-size:1.6rem;font-weight:700;">{{ feedback_count }}</div>
+                        <div class="text-secondary-custom" style="font-size:0.85rem;">反馈总数</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-white" style="border-bottom:1px solid #e8e8e8;padding:16px 24px;">
+                    <h6 class="mb-0" style="font-weight:600;">最新反馈</h6>
+                </div>
+                <div class="card-body p-0">
+                    {% if recent_feedbacks %}
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead><tr style="background:#f8f8f8;"><th style="padding:12px 24px;">用户</th><th>标题</th><th>状态</th><th>时间</th></tr></thead>
+                            <tbody>
+                                {% for fb in recent_feedbacks %}
+                                <tr>
+                                    <td style="padding:12px 24px;">{{ fb.user.username }}</td>
+                                    <td>{{ fb.title }}</td>
+                                    <td>
+                                        {% if fb.status == '待处理' %}<span class="badge bg-warning text-dark">待处理</span>
+                                        {% else %}<span class="badge bg-success">已回复</span>{% endif %}
+                                    </td>
+                                    <td class="text-secondary-custom">{{ fb.created_at.strftime('%m-%d %H:%M') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4 text-secondary-custom">暂无反馈</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-white" style="border-bottom:1px solid #e8e8e8;padding:16px 24px;">
+                    <h6 class="mb-0" style="font-weight:600;">快捷操作</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('admin_knowledge_add') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>添加知识</a>
+                        <a href="{{ url_for('admin_announcement_add') }}" class="btn btn-outline-primary"><i class="bi bi-megaphone me-2"></i>发布公告</a>
+                        <a href="{{ url_for('admin_feedback') }}" class="btn btn-outline-secondary"><i class="bi bi-chat-dots me-2"></i>处理反馈</a>
+                        <a href="{{ url_for('admin_logs') }}" class="btn btn-outline-secondary"><i class="bi bi-journal-text me-2"></i>查看日志</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

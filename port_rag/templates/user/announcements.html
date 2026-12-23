@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}公告 - 港口作业知识问答系统{% endblock %}
+{% block content %}
+<div class="container-fluid" style="max-width:1000px;">
+    <h4 class="mb-4" style="font-weight:700;">系统公告</h4>
+    <div class="card">
+        <div class="card-header bg-white" style="border-bottom:1px solid #e8e8e8;padding:16px 24px;">
+            <form method="GET" class="d-flex gap-2" style="max-width:500px;">
+                <input type="text" class="form-control" name="keyword" value="{{ keyword }}" placeholder="搜索公告...">
+                <select class="form-select" name="category" style="max-width:130px;">
+                    <option value="">全部分类</option>
+                    <option value="通知" {% if category=='通知' %}selected{% endif %}>通知</option>
+                    <option value="公告" {% if category=='公告' %}selected{% endif %}>公告</option>
+                    <option value="规章" {% if category=='规章' %}selected{% endif %}>规章</option>
+                </select>
+                <button class="btn btn-primary" style="white-space:nowrap;"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+        <div class="card-body p-0">
+            {% if pagination.items %}
+            <div class="list-group list-group-flush">
+                {% for a in pagination.items %}
+                <a href="{{ url_for('user_announcement_detail', aid=a.id) }}" class="list-group-item list-group-item-action border-0" style="padding:16px 24px;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            {% if a.is_top %}<span class="badge bg-danger me-2" style="font-size:0.7rem;">置顶</span>{% endif %}
+                            <span class="badge bg-light text-dark me-2" style="font-size:0.7rem;">{{ a.category }}</span>
+                            <span style="font-weight:500;">{{ a.title }}</span>
+                        </div>
+                        <small class="text-secondary-custom">{{ a.created_at.strftime('%Y-%m-%d') }}</small>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-5 text-secondary-custom">暂无公告</div>
+            {% endif %}
+        </div>
+    </div>
+    {% if pagination.pages > 1 %}
+    <nav class="mt-4 d-flex justify-content-center">
+        <ul class="pagination">
+            {% if pagination.has_prev %}
+            <li class="page-item"><a class="page-link" href="?page={{ pagination.prev_num }}&keyword={{ keyword }}&category={{ category }}">&laquo;</a></li>
+            {% endif %}
+            {% for p in pagination.iter_pages() %}
+                {% if p %}
+                <li class="page-item {% if p == pagination.page %}active{% endif %}"><a class="page-link" href="?page={{ p }}&keyword={{ keyword }}&category={{ category }}">{{ p }}</a></li>
+                {% else %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                {% endif %}
+            {% endfor %}
+            {% if pagination.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ pagination.next_num }}&keyword={{ keyword }}&category={{ category }}">&raquo;</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

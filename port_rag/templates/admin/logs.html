@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}问答日志 - 港口作业知识问答系统{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 style="font-weight:700;" class="mb-0">问答日志</h4>
+        <a href="{{ url_for('admin_logs_export') }}" class="btn btn-outline-secondary"><i class="bi bi-download me-1"></i>导出日志</a>
+    </div>
+    <div class="card">
+        <div class="card-header bg-white" style="border-bottom:1px solid #e8e8e8;padding:16px 24px;">
+            <form method="GET" class="d-flex gap-2" style="max-width:500px;">
+                <input type="text" class="form-control" name="keyword" value="{{ keyword }}" placeholder="搜索消息内容...">
+                <select class="form-select" name="user_id" style="max-width:150px;">
+                    <option value="">全部用户</option>
+                    {% for u in users %}
+                    <option value="{{ u.id }}" {% if user_id == u.id|string %}selected{% endif %}>{{ u.username }}</option>
+                    {% endfor %}
+                </select>
+                <button class="btn btn-primary" style="white-space:nowrap;"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead><tr style="background:#f8f8f8;"><th style="padding:12px 24px;width:100px;">用户</th><th style="width:80px;">角色</th><th>内容</th><th style="width:160px;">时间</th></tr></thead>
+                    <tbody>
+                        {% for msg, cs, user in pagination.items %}
+                        <tr>
+                            <td style="padding:12px 24px;font-weight:500;">{{ user.username }}</td>
+                            <td>
+                                {% if msg.role == 'user' %}<span class="badge bg-primary">用户</span>
+                                {% else %}<span class="badge bg-success">AI</span>{% endif %}
+                            </td>
+                            <td style="max-width:500px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ msg.content[:200] }}</td>
+                            <td class="text-secondary-custom">{{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% if not pagination.items %}
+            <div class="text-center py-5 text-secondary-custom">暂无日志数据</div>
+            {% endif %}
+        </div>
+    </div>
+    {% if pagination.pages > 1 %}
+    <nav class="mt-4 d-flex justify-content-center">
+        <ul class="pagination">
+            {% if pagination.has_prev %}<li class="page-item"><a class="page-link" href="?page={{ pagination.prev_num }}&keyword={{ keyword }}&user_id={{ user_id }}">&laquo;</a></li>{% endif %}
+            {% for p in pagination.iter_pages() %}
+                {% if p %}<li class="page-item {% if p == pagination.page %}active{% endif %}"><a class="page-link" href="?page={{ p }}&keyword={{ keyword }}&user_id={{ user_id }}">{{ p }}</a></li>
+                {% else %}<li class="page-item disabled"><span class="page-link">...</span></li>{% endif %}
+            {% endfor %}
+            {% if pagination.has_next %}<li class="page-item"><a class="page-link" href="?page={{ pagination.next_num }}&keyword={{ keyword }}&user_id={{ user_id }}">&raquo;</a></li>{% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

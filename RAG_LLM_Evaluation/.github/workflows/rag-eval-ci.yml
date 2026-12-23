@@ -1,0 +1,93 @@
+name: RAG LLM Evaluation CI
+
+# 注意：本文件已合并进仓库根目录的 .github/workflows/ci.yml。
+# GitHub 只识别仓库根目录的 workflows，因此把 d:\MyProject 作为仓库时本文件不生效；
+# 仅当把 RAG_LLM_Evaluation 单独作为一个仓库推送时才使用。
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # 每天 UTC 18:00（北京时间 02:00）跑一次全量评测
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    name: 冒烟评测（每次提交，4 条数据）
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        # 只装跑门禁需要的包；requirements.txt 里的 langchain-community / unstructured
+        # 只有 testDataFactory.py 用得到，会显著拖慢 CI
+        run: |
+          python -m pip install --upgrade pip
+          pip install ragas langchain-openai pytest pytest-asyncio requests python-dotenv
+
+      - name: Start mock RAG service
+        run: |
+          nohup python mock_rag_server.py --mode normal > mock.log 2>&1 &
+          sleep 3
+          curl -s http://127.0.0.1:8000/health
+
+      - name: Run smoke gate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          JUDGE_MODEL: ${{ secrets.JUDGE_MODEL }}
+          EMBEDDING_MODEL: ${{ secrets.EMBEDDING_MODEL }}
+          EVAL_SCOPE: smoke
+        run: pytest test_quality_gate.py -v --tb=short
+
+  full:
+    name: 全量评测（每日定时 / 手动触发，20 条数据）
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ragas langchain-openai pytest pytest-asyncio requests python-dotenv
+
+      - name: Start mock RAG service
+        run: |
+          nohup python mock_rag_server.py --mode normal > mock.log 2>&1 &
+          sleep 3
+          curl -s http://127.0.0.1:8000/health
+
+      - name: Run full gate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          JUDGE_MODEL: ${{ secrets.JUDGE_MODEL }}
+          EMBEDDING_MODEL: ${{ secrets.EMBEDDING_MODEL }}
+          EVAL_SCOPE: full
+        run: pytest test_quality_gate.py -v --tb=short
+
+      - name: Upload baseline artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-gate-log
+          path: mock.log
