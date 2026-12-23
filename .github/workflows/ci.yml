@@ -60,6 +60,14 @@ jobs:
   mock-eval:
     name: 评测门禁（mock 系统）
     runs-on: ubuntu-latest
+    # secrets 上下文不能直接写在 if 条件里，GitHub 会在解析阶段判定 workflow 文件
+    # 非法（Unrecognized named-value: 'secrets'），结果是整个 workflow 一个 job 都不执行。
+    # 正确做法：先落到 job 级 env，再用 env.X != '' 判断。
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+      JUDGE_MODEL: ${{ secrets.JUDGE_MODEL }}
+      EMBEDDING_MODEL: ${{ secrets.EMBEDDING_MODEL }}
     defaults:
       run:
         working-directory: RAG_LLM_Evaluation
@@ -71,7 +79,7 @@ jobs:
           python-version: "3.11"
 
       - name: 没有配置密钥则跳过
-        if: ${{ secrets.OPENAI_API_KEY == '' }}
+        if: ${{ env.OPENAI_API_KEY == '' }}
         run: echo "未配置 OPENAI_API_KEY，跳过评测；本层需要真实裁判模型"
 
       - name: 安装依赖
@@ -89,22 +97,14 @@ jobs:
           tail -30 mock.log; exit 1
 
       - name: 冒烟评测（每次提交，4 条）
-        if: ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && secrets.OPENAI_API_KEY != '' }}
+        if: ${{ (github.event_name == 'push' || github.event_name == 'pull_request') && env.OPENAI_API_KEY != '' }}
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
-          JUDGE_MODEL: ${{ secrets.JUDGE_MODEL }}
-          EMBEDDING_MODEL: ${{ secrets.EMBEDDING_MODEL }}
           EVAL_SCOPE: smoke
         run: pytest test_quality_gate.py -v --tb=short
 
       - name: 全量评测（每日定时 / 手动触发，20 条）
-        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && secrets.OPENAI_API_KEY != '' }}
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && env.OPENAI_API_KEY != '' }}
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
-          JUDGE_MODEL: ${{ secrets.JUDGE_MODEL }}
-          EMBEDDING_MODEL: ${{ secrets.EMBEDDING_MODEL }}
           EVAL_SCOPE: full
         run: pytest test_quality_gate.py -v --tb=short
 
